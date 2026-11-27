@@ -87,3 +87,10 @@ void Map::calcFinal() {
 vector<vector<int>> Map::getFinal() {
     return this->finalMap;
 }
+
+vector<int> Map::getDims() {
+    vector<int> dims = vector<int>();
+    dims.push_back(this->w);
+    dims.push_back(this->h);
+    return dims;
+}

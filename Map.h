@@ -26,6 +26,8 @@ public:
     vector<vector<int>> getFinal();
 
     vector<vector<int>> get();
+
+    vector<int> getDims();
 };
 
 #endif //MINESWEEPER_MAP_H

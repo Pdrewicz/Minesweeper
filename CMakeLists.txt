@@ -7,4 +7,8 @@ add_executable(Minesweeper main.cpp
         Map.cpp
         Map.h
         Renderer.cpp
-        Renderer.h)
+        Renderer.h
+        Input.cpp
+        Input.h
+        rlutil.h
+)

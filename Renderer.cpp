@@ -5,9 +5,13 @@
 #include "Renderer.h"
 
 #include <iostream>
+#include <map>
+
+#include "rlutil.h"
 
 Renderer::Renderer() {
-
+    cursorPos.push_back(-1);
+    cursorPos.push_back(-1);
 }
 
 
@@ -22,13 +26,22 @@ string Renderer::bgColor(const string& color) {
 
 
 
+void Renderer::onCursorMoved(const vector<vector<int>>& map, vector<int> cursorPos) {
+    this->cursorPos = cursorPos;
+    this->render(map);
+}
+
 void Renderer::render(const vector<vector<int>>& map) {
+    rlutil::cls();
     int h = map.size();
     int w = map.at(0).size();
 
     for (int y = 0; y < h; y++) {
-        cout << this->bgColor(this->colors.BASE);
         for (int x = 0; x < w; x++) {
+            cout << this->bgColor(this->colors.BASE);
+            if (cursorPos.at(0) == x && cursorPos.at(1) == y) {
+                cout << this->bgColor(this->colors.BLUE);
+            }
             int cellState = map.at(y).at(x);
             switch (cellState) {
                 case -1:
@@ -42,7 +55,7 @@ void Renderer::render(const vector<vector<int>>& map) {
                     cout << this->textColor(this->colors.GREEN) << cellState;
                     break;
                 case 2:
-                    cout << this->textColor(this->colors.BLUE) << cellState;
+                    cout << this->textColor(this->colors.TEAL) << cellState;
                     break;
                 case 3:
                     cout << this->textColor(this->colors.YELLOW) << cellState;
