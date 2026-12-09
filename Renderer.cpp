@@ -71,8 +71,9 @@ void Renderer::render(const vector<vector<int>>& map) {
 
             switch (cellState) {
                 case -2:
-                    cout << this->bgColor(this->colors.GREEN)
-                        << this->textColor(this->colors.BLACK) << this->writeWithPadding("F");
+                    if (cursorPos.at(0) != x || cursorPos.at(1) != y)
+                        cout << this->bgColor(this->colors.GREEN);
+                    cout << this->textColor(this->colors.BLACK) << this->writeWithPadding("F");
                     continue;
                 case -1:
                 case 0:
@@ -107,6 +108,8 @@ void Renderer::render(const vector<vector<int>>& map) {
                     cout << this->textColor(this->colors.DARK_RED);
                     break;
             }
+            if ((cursorPos.at(0) == x && cursorPos.at(1) == y))
+                cout << this->textColor(this->colors.BLACK);
             cout << this->writeWithPadding(cellState);
         }
     }

@@ -36,7 +36,7 @@ int main() {
 
     int w = 20;
     int h = 20;
-    int bombCount = 4;
+    int bombCount = 15;
 
     Map *map = new Map(w, h);
     map->generate(bombCount);

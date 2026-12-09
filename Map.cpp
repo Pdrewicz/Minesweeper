@@ -119,7 +119,24 @@ void Map::reveal(int x, int y) {
     if (this->flagged[y][x]) return;
     if (this->revealNearby(x,y)) return;
 
+    int bombCount = this->calcForCell(x,y);
+    int flagCount = 0;
+    for (int i = -1; i <= 1; i++) {
+        for (int j = -1; j <= 1; j++) {
+            if (y + i < 0 || y + i >= this->h || x + j < 0 || x + j >= this->w) continue;
+            if (i == 0 && j == 0) continue;
+            if (flagged[y+i][x+j]) flagCount++;
+        }
+    }
 
+    if (flagCount >= bombCount) for (int i = -1; i <= 1; i++) {
+        for (int j = -1; j <= 1; j++) {
+            if (y + i < 0 || y + i >= this->h || x + j < 0 || x + j >= this->w) continue;
+            if (i == 0 && j == 0) continue;
+            if (flagged[y+i][x+j]) continue;
+            this->revealed[y+i][x+j] = true;
+        }
+    }
 
     this->revealed[y][x] = true;
 }
