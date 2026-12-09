@@ -9,11 +9,29 @@
 
 #include "rlutil.h"
 
+
 Renderer::Renderer() {
     cursorPos.push_back(-1);
     cursorPos.push_back(-1);
 }
 
+
+string Renderer::writeWithPadding(string s) {
+    string out;
+    for (int i = 0; i < this->cellPadding; i++) {
+        out += ' ';
+    }
+    out += s;
+
+    for (int i = 0; i < this->cellPadding; i++) {
+        out += ' ';
+    }
+    return out;
+}
+
+string Renderer::writeWithPadding(int num) {
+    return this->writeWithPadding(to_string(num));
+}
 
 
 string Renderer::textColor(const string& color) {
@@ -32,14 +50,13 @@ void Renderer::onCursorMoved(const vector<vector<int>>& map, vector<int> cursorP
 }
 
 void Renderer::render(const vector<vector<int>>& map) {
-    // rlutil::cls();
     int h = map.size();
     int w = map.at(0).size();
 
 
 
     for (int y = 0; y < h; y++) {
-        setDrawingPosition((ws.ws_col-w)/2, (ws.ws_row-h)/2+y);
+        setDrawingPosition((ws.ws_col -w*(2*cellPadding+1))/2+1, (ws.ws_row-h)/2+y);
         for (int x = 0; x < w; x++) {
             cout << this->bgColor(this->colors.BASE);
 
@@ -48,43 +65,49 @@ void Renderer::render(const vector<vector<int>>& map) {
             if (cursorPos.at(0) == x && cursorPos.at(1) == y)
                 cout << this->bgColor(this->colors.BLUE);
             else if (cellState == -1)
-                cout << this->bgColor(this->colors.DARK_GRAY);
+                cout << this->bgColor(this->colors.SURFACE);
 
 
 
             switch (cellState) {
+                case -2:
+                    cout << this->bgColor(this->colors.GREEN)
+                        << this->textColor(this->colors.BLACK) << this->writeWithPadding("F");
+                    continue;
                 case -1:
                 case 0:
-                    cout << " ";
-                    break;
+                    cout << this->writeWithPadding(" ");
+                    continue;
                 case 9:
-                    cout << this->textColor(this->colors.WHITE) << "B";
-                    break;
+                    cout << this->bgColor(this->colors.CRIMSON)
+                        << this->textColor(this->colors.WHITE) << this->writeWithPadding("B");
+                    continue;
                 case 1:
-                    cout << this->textColor(this->colors.GREEN) << cellState;
+                    cout << this->textColor(this->colors.GREEN);
                     break;
                 case 2:
-                    cout << this->textColor(this->colors.TEAL) << cellState;
+                    cout << this->textColor(this->colors.TEAL);
                     break;
                 case 3:
-                    cout << this->textColor(this->colors.YELLOW) << cellState;
+                    cout << this->textColor(this->colors.YELLOW);
                     break;
                 case 4:
-                    cout << this->textColor(this->colors.PEACH) << cellState;
+                    cout << this->textColor(this->colors.PEACH);
                     break;
                 case 5:
-                    cout << this->textColor(this->colors.MAROON) << cellState;
+                    cout << this->textColor(this->colors.MAROON);
                     break;
                 case 6:
-                    cout << this->textColor(this->colors.RED) << cellState;
+                    cout << this->textColor(this->colors.RED);
                     break;
                 case 7:
-                    cout << this->textColor(this->colors.CRIMSON) << cellState;
+                    cout << this->textColor(this->colors.CRIMSON);
                     break;
                 case 8:
-                    cout << this->textColor(this->colors.DARK_RED) << cellState;
+                    cout << this->textColor(this->colors.DARK_RED);
                     break;
             }
+            cout << this->writeWithPadding(cellState);
         }
     }
 
@@ -98,7 +121,7 @@ void Renderer::updateWindowSize() {
 }
 
 void Renderer::drawBg() {
-    this->drawBg(this->colors.SURFACE);
+    this->drawBg(this->colors.DARK_GRAY);
 }
 
 void Renderer::drawBg(const string &color) {

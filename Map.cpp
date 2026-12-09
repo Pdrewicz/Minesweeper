@@ -14,13 +14,8 @@ Map::Map(int w, int h) {
     this->h = h;
     this->map.assign(this->h, std::vector<int>(this->w, -1));
     this->revealed.assign(this->h, std::vector<bool>(this->w, false));
+    this->flagged.assign(this->h, std::vector<bool>(this->w, false));
 
-    //TEMP
-    for (int y = 0; y < 2; y++) {
-        for (int x = 0; x < this->w; x++) {
-            this->revealed[y][x] = true;
-        }
-    }
 
     this->finalMap.assign(this->h, std::vector<int>(this->w, -1));
 }
@@ -72,6 +67,13 @@ int Map::calcForCell(int x, int y) {
 void Map::calcFinal() {
     for (int y = 0; y < this->h; y++) {
         for (int x = 0; x < this->w; x++) {
+            if (this->flagged[y][x] == true) {
+                this->finalMap[y][x] = -2;
+                continue;
+            }
+            if (this->finalMap[y][x] == -2)
+                this->finalMap[y][x] = -1;
+
             if (this->revealed[y][x] && this->finalMap[y][x] == -1) {
                 int bombCount = this->calcForCell(x, y);
 
@@ -96,4 +98,45 @@ vector<int> Map::getDims() {
     dims.push_back(this->w);
     dims.push_back(this->h);
     return dims;
+}
+
+bool Map::revealNearby(int x, int y) {
+    if (x < 0 || x >= this->w || y < 0 || y >= this->h) return false;
+    if (this->revealed[y][x] == true) return false;
+
+    this->revealed[y][x] = true;
+
+    if (this->calcForCell(x,y) != 0) return true;
+
+    for (int i = -1; i <= 1; i+=2) {
+        this->revealNearby(x,y+i);
+        this->revealNearby(x+i,y);
+    }
+    return true;
+}
+
+void Map::reveal(int x, int y) {
+    if (this->flagged[y][x]) return;
+    if (this->revealNearby(x,y)) return;
+
+
+
+    this->revealed[y][x] = true;
+}
+
+void Map::flag(int x, int y) {
+    if (revealed[y][x]) {
+        for (int i = -1; i <= 1; i++) {
+            for (int j = -1; j <= 1; j++) {
+                if (y + i < 0 || y + i >= this->h || x + j < 0 || x + j >= this->w) continue;
+                if (i == 0 && j == 0) continue;
+                if (revealed[y+i][x+j]) continue;
+
+                this->flagged[y+i][x+j] = true;
+            }
+        }
+        return;
+    }
+
+    this->flagged[y][x] = !this->flagged[y][x];
 }

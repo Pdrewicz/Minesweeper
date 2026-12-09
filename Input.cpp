@@ -35,6 +35,18 @@ void Input::inputLoop() {
             if (key == rlutil::KEY_DOWN || key == 's') {cursorY++; updateCursor();}
             if (key == rlutil::KEY_LEFT || key == 'a') {cursorX--; updateCursor();}
             if (key == rlutil::KEY_RIGHT || key == 'd') {cursorX++; updateCursor();}
+
+            if (key == rlutil::KEY_ENTER || key == 10 || key == 13 || key == rlutil::KEY_SPACE) {
+                map->reveal(cursorX, cursorY);
+                map->calcFinal();
+                renderer->render(map->getFinal());
+            }
+
+            if (key == 'f') {
+                map->flag(cursorX, cursorY);
+                map->calcFinal();
+                renderer->render(map->getFinal());
+            }
         }
         rlutil::msleep(16);
     }

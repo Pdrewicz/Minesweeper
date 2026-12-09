@@ -31,12 +31,16 @@ struct Colors {
 class Renderer {
     vector<int> cursorPos;
     struct winsize ws {};
+    int cellPadding = 1;
 
     const string COLOR_RESET = "\033[0m";
 
     string textColor(const string& color);
 
     string bgColor(const string& color);
+
+    string writeWithPadding(string str);
+    string writeWithPadding(int num);
 
     public:
 

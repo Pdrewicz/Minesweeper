@@ -34,8 +34,8 @@ int main() {
     rlutil::cls();
 
 
-    int w = 10;
-    int h = 5;
+    int w = 20;
+    int h = 20;
     int bombCount = 4;
 
     Map *map = new Map(w, h);
