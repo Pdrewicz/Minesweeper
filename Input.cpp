@@ -28,7 +28,9 @@ void Input::inputLoop() {
         if (kbhit()) {
             int key = rlutil::getkey();
 
-            if (key == rlutil::KEY_ESCAPE) break;
+            if (key == rlutil::KEY_ESCAPE) {
+                if (!kbhit()) break;
+            }
             if (key == rlutil::KEY_UP || key == 'w') {cursorY--; updateCursor();}
             if (key == rlutil::KEY_DOWN || key == 's') {cursorY++; updateCursor();}
             if (key == rlutil::KEY_LEFT || key == 'a') {cursorX--; updateCursor();}
