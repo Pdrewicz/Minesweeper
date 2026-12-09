@@ -32,17 +32,26 @@ void Renderer::onCursorMoved(const vector<vector<int>>& map, vector<int> cursorP
 }
 
 void Renderer::render(const vector<vector<int>>& map) {
-    rlutil::cls();
+    // rlutil::cls();
     int h = map.size();
     int w = map.at(0).size();
 
+
+
     for (int y = 0; y < h; y++) {
+        setDrawingPosition((ws.ws_col-w)/2, (ws.ws_row-h)/2+y);
         for (int x = 0; x < w; x++) {
             cout << this->bgColor(this->colors.BASE);
-            if (cursorPos.at(0) == x && cursorPos.at(1) == y) {
-                cout << this->bgColor(this->colors.BLUE);
-            }
+
             int cellState = map.at(y).at(x);
+
+            if (cursorPos.at(0) == x && cursorPos.at(1) == y)
+                cout << this->bgColor(this->colors.BLUE);
+            else if (cellState == -1)
+                cout << this->bgColor(this->colors.DARK_GRAY);
+
+
+
             switch (cellState) {
                 case -1:
                 case 0:
@@ -77,6 +86,35 @@ void Renderer::render(const vector<vector<int>>& map) {
                     break;
             }
         }
-        cout << this->COLOR_RESET << endl;
     }
+
+    // Wywala się bez:
+    setDrawingPosition(0, 0);
+}
+
+
+void Renderer::updateWindowSize() {
+    ioctl(STDOUT_FILENO, TIOCGWINSZ, &ws);
+}
+
+void Renderer::drawBg() {
+    this->drawBg(this->colors.SURFACE);
+}
+
+void Renderer::drawBg(const string &color) {
+    string bg = "";
+    bg += this->bgColor(color);
+    for (int row = 0; row < this->ws.ws_row; row++) {
+        for (int col = 0; col < this->ws.ws_col; col++) {
+            bg += ' ';
+        }
+        bg += '\n';
+    }
+    bg = bg.substr(0, bg.length() - 1);
+    cout << bg << flush;
+}
+
+
+void Renderer::setDrawingPosition(int x, int y) {
+    std::cout << "\033[" << y << ";" << x << "H" << std::flush;
 }

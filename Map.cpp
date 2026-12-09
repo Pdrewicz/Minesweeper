@@ -13,12 +13,15 @@ Map::Map(int w, int h) {
     this->w = w;
     this->h = h;
     this->map.assign(this->h, std::vector<int>(this->w, -1));
-    this->revealed.assign(this->h, std::vector<bool>(this->w, true));
-    // for (int y = 0; y < 2; y++) {
-    //     for (int x = 0; x < this->w; x++) {
-    //         this->revealed[y][x] = true;
-    //     }
-    // }
+    this->revealed.assign(this->h, std::vector<bool>(this->w, false));
+
+    //TEMP
+    for (int y = 0; y < 2; y++) {
+        for (int x = 0; x < this->w; x++) {
+            this->revealed[y][x] = true;
+        }
+    }
+
     this->finalMap.assign(this->h, std::vector<int>(this->w, -1));
 }
 

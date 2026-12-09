@@ -6,6 +6,8 @@
 #define MINESWEEPER_RENDERER_H
 #include <string>
 #include <vector>
+#include <sys/ioctl.h>
+#include <unistd.h>
 
 using namespace std;
 
@@ -28,7 +30,15 @@ struct Colors {
 
 class Renderer {
     vector<int> cursorPos;
+    struct winsize ws {};
+
     const string COLOR_RESET = "\033[0m";
+
+    string textColor(const string& color);
+
+    string bgColor(const string& color);
+
+    public:
 
     const Colors colors = {
         "255;255;255", // WHITE
@@ -47,15 +57,17 @@ class Renderer {
         "148;226;213", // BLUE      (cursor)
     };
 
-    string textColor(const string& color);
 
-    string bgColor(const string& color);
-
-    public:
     Renderer();
 
     void onCursorMoved(const vector<vector<int>>& map, vector<int> cursorPos);
     void render(const vector<vector<int>>& map);
+
+    void updateWindowSize();
+    void drawBg();
+    void drawBg(const string& color);
+
+    void setDrawingPosition(int x, int y);
 };
 
 #endif //MINESWEEPER_RENDERER_H

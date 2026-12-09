@@ -4,11 +4,16 @@
 #include "Input.h"
 #include "Map.h"
 #include "Renderer.h"
-static termios origTermios;
+
+
+termios oldt{};
+
 
 void restoreTerminal() {
-    tcsetattr(STDIN_FILENO, TCSANOW, &origTermios);
-    rlutil::showcursor();
+    tcsetattr(STDIN_FILENO, TCSANOW, &oldt);
+    cout << "\033[2J\033[3J\033[H" << "\033[0m" << "\033[?25h";
+    rlutil::cls();
+    cout << flush;
 }
 
 void handleSigint(int) {
@@ -17,13 +22,15 @@ void handleSigint(int) {
 }
 
 int main() {
-    tcgetattr(STDIN_FILENO, &origTermios);
+    if (tcgetattr(STDIN_FILENO, &oldt) == 0) {
+        termios raw = oldt;
+        raw.c_lflag &= ~ECHO;
+        tcsetattr(STDIN_FILENO, TCSANOW, &raw);
+    }
+
+    rlutil::hidecursor();
     std::atexit(restoreTerminal);
     std::signal(SIGINT, handleSigint);
-
-    termios raw = origTermios;
-    raw.c_lflag &= ~(ECHO | ICANON);
-    tcsetattr(STDIN_FILENO, TCSANOW, &raw);
     rlutil::cls();
 
 
@@ -36,6 +43,8 @@ int main() {
     map->calcFinal();
 
     Renderer *renderer = new Renderer();
+    renderer->updateWindowSize();
+    renderer->drawBg();
 
     Input *input = new Input(map, renderer);
     vector<int> cursorPos = vector<int>();

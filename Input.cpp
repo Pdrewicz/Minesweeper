@@ -24,9 +24,6 @@ void Input::updateCursor() {
 }
 
 void Input::inputLoop() {
-    rlutil::saveDefaultColor();
-    rlutil::hidecursor();
-
     while (true) {
         if (kbhit()) {
             int key = rlutil::getkey();
@@ -39,9 +36,6 @@ void Input::inputLoop() {
         }
         rlutil::msleep(16);
     }
-
-    rlutil::showcursor();
-    rlutil::resetColor();
 }
 
 vector<int> Input::getCursorPos() {
