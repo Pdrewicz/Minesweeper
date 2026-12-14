@@ -30,7 +30,6 @@ struct Colors {
 
 class Renderer {
     vector<int> cursorPos;
-    struct winsize ws {};
     int cellPadding = 1;
 
     const string COLOR_RESET = "\033[0m";
@@ -43,6 +42,7 @@ class Renderer {
     string writeWithPadding(int num);
 
     public:
+    struct winsize ws {};
 
     const Colors colors = {
         "255;255;255", // WHITE
@@ -72,6 +72,8 @@ class Renderer {
     void drawBg(const string& color);
 
     void setDrawingPosition(int x, int y);
+
+    void drawText(int x, int y, string text, string bg, string color);
 };
 
 #endif //MINESWEEPER_RENDERER_H

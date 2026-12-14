@@ -14,6 +14,8 @@ Input::Input(Map* map, Renderer* renderer) {
 }
 
 void Input::updateCursor() {
+    if (map->isDead()) return;
+
     if (cursorX < 0) cursorX = 0;
     if (cursorY < 0) cursorY = 0;
     vector<int> dims = this->map->getDims();

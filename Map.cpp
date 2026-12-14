@@ -8,6 +8,8 @@
 #include <random>
 #include <iostream>
 
+#include "Renderer.h"
+
 
 Map::Map(int w, int h) {
     this->w = w;
@@ -105,6 +107,7 @@ bool Map::revealNearby(int x, int y) {
     if (this->revealed[y][x] == true) return false;
 
     this->revealed[y][x] = true;
+    if (this->map[y][x] == -2) this->death();
 
     if (this->calcForCell(x,y) != 0) return true;
 
@@ -112,10 +115,14 @@ bool Map::revealNearby(int x, int y) {
         this->revealNearby(x,y+i);
         this->revealNearby(x+i,y);
     }
+
+    this->checkVictory();
+
     return true;
 }
 
 void Map::reveal(int x, int y) {
+    if (this->isDead()) return;
     if (this->flagged[y][x]) return;
     if (this->revealNearby(x,y)) return;
 
@@ -125,7 +132,7 @@ void Map::reveal(int x, int y) {
         for (int j = -1; j <= 1; j++) {
             if (y + i < 0 || y + i >= this->h || x + j < 0 || x + j >= this->w) continue;
             if (i == 0 && j == 0) continue;
-            if (flagged[y+i][x+j]) flagCount++;
+            if (this->flagged[y+i][x+j]) flagCount++;
         }
     }
 
@@ -133,21 +140,58 @@ void Map::reveal(int x, int y) {
         for (int j = -1; j <= 1; j++) {
             if (y + i < 0 || y + i >= this->h || x + j < 0 || x + j >= this->w) continue;
             if (i == 0 && j == 0) continue;
-            if (flagged[y+i][x+j]) continue;
+            if (this->flagged[y+i][x+j]) continue;
+
             this->revealed[y+i][x+j] = true;
+
+            if (this->map[y+i][x+j] == -2) this->death();
         }
     }
 
     this->revealed[y][x] = true;
+    if (this->map[y][x] == -2) this->death();
+
+    this->checkVictory();
 }
 
+
+void Map::checkVictory() {
+    if (isDead()) return;
+
+    bool won = true;
+
+    for (int i = 0; i < this->revealed.size(); i++) {
+        for (int j = 0; j < this->revealed[i].size(); j++) {
+            if (this->revealed[i][j] == false && this->map[i][j] != -2) {
+                won = false;
+                break;
+            }
+        }
+    }
+
+    if (won) {
+        this->dead = true;
+
+        this->renderer->drawText(
+            renderer->ws.ws_col/2,
+            4,
+            "VICTORY",
+            renderer->colors.GREEN,
+            renderer->colors.BLACK
+        );
+    }
+}
+
+
 void Map::flag(int x, int y) {
-    if (revealed[y][x]) {
+    if (this->isDead()) return;
+
+    if (this->revealed[y][x]) {
         for (int i = -1; i <= 1; i++) {
             for (int j = -1; j <= 1; j++) {
                 if (y + i < 0 || y + i >= this->h || x + j < 0 || x + j >= this->w) continue;
                 if (i == 0 && j == 0) continue;
-                if (revealed[y+i][x+j]) continue;
+                if (this->revealed[y+i][x+j]) continue;
 
                 this->flagged[y+i][x+j] = true;
             }
@@ -156,4 +200,25 @@ void Map::flag(int x, int y) {
     }
 
     this->flagged[y][x] = !this->flagged[y][x];
+}
+
+
+bool Map::isDead() {
+    return this->dead;
+}
+
+void Map::death() {
+    this->dead = true;
+
+    this->renderer->drawText(
+        renderer->ws.ws_col/2,
+        4,
+        "DEAD",
+        renderer->colors.CRIMSON,
+        renderer->colors.BLACK
+    );
+}
+
+void Map::setRenderer(Renderer *renderer) {
+    this->renderer = renderer;
 }

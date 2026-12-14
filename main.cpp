@@ -46,6 +46,8 @@ int main() {
     renderer->updateWindowSize();
     renderer->drawBg();
 
+    map->setRenderer(renderer);
+
     Input *input = new Input(map, renderer);
     vector<int> cursorPos = vector<int>();
     cursorPos.push_back(w/2);

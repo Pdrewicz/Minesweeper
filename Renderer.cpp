@@ -144,3 +144,9 @@ void Renderer::drawBg(const string &color) {
 void Renderer::setDrawingPosition(int x, int y) {
     std::cout << "\033[" << y << ";" << x << "H" << std::flush;
 }
+
+
+void Renderer::drawText(int x, int y, string text, string bg, string color) {
+    setDrawingPosition(x - text.length()/2,y);
+    cout << this->bgColor(bg) << this->textColor(color) << text;
+}

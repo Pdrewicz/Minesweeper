@@ -6,14 +6,17 @@
 #define MINESWEEPER_MAP_H
 
 #include <vector>
+class Renderer;
 using namespace std;
 
 class Map {
     int w, h;
+    bool dead = false;
     vector<vector<int>> map;
     vector<vector<bool>> revealed;
     vector<vector<bool>> flagged;
     vector<vector<int>> finalMap;
+    Renderer *renderer;
 
     int calcForCell(int x, int y);
 
@@ -21,6 +24,8 @@ class Map {
 
 public:
     Map(int w, int h);
+
+    void setRenderer(Renderer* renderer);
 
     void generate(int bombCount);
 
@@ -35,6 +40,12 @@ public:
     void reveal(int x, int y);
 
     void flag(int x, int y);
+
+    bool isDead();
+
+    void death();
+
+    void checkVictory();
 };
 
 #endif //MINESWEEPER_MAP_H
