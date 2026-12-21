@@ -7,7 +7,7 @@
 
 #include "Map.h"
 #include "Renderer.h"
-#include "rlutil.h"
+#include "../Shared/rlutil.h"
 
 using namespace std;
 

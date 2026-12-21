@@ -1,13 +1,10 @@
 //
-// Created by Pd on 25/11/2026.
+// Created by Pd on 21/12/2026.
 //
 
-#ifndef MINESWEEPER_RENDERER_H
-#define MINESWEEPER_RENDERER_H
+#ifndef MINESWEEPER_COLORS_H
+#define MINESWEEPER_COLORS_H
 #include <string>
-#include <vector>
-#include <sys/ioctl.h>
-#include <unistd.h>
 
 using namespace std;
 
@@ -28,23 +25,12 @@ struct Colors {
     string TEAL;
 };
 
-class Renderer {
-    vector<int> cursorPos;
-    int cellPadding = 1;
-
-    const string COLOR_RESET = "\033[0m";
-
-    string textColor(const string& color);
-
-    string bgColor(const string& color);
-
-    string writeWithPadding(string str);
-    string writeWithPadding(int num);
-
+class ColorManager {
     public:
-    struct winsize ws {};
 
-    const Colors colors = {
+    static inline const string COLOR_RESET = "\033[0m";
+
+    static inline const Colors colors = {
         "255;255;255", // WHITE
         "1;1;1",       // BLACK
         "36;36;36",    // DARK_GRAY
@@ -62,18 +48,9 @@ class Renderer {
     };
 
 
-    Renderer();
+    static string textColor(const string& color);
 
-    void onCursorMoved(const vector<vector<int>>& map, vector<int> cursorPos);
-    void render(const vector<vector<int>>& map);
-
-    void updateWindowSize();
-    void drawBg();
-    void drawBg(const string& color);
-
-    void setDrawingPosition(int x, int y);
-
-    void drawText(int x, int y, string text, string bg, string color);
+    static string bgColor(const string& color);
 };
 
-#endif //MINESWEEPER_RENDERER_H
+#endif //MINESWEEPER_COLORS_H

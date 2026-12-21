@@ -8,6 +8,7 @@
 #include <random>
 #include <iostream>
 
+#include "../Shared/ColorManager.h"
 #include "Renderer.h"
 
 
@@ -176,8 +177,8 @@ void Map::checkVictory() {
             renderer->ws.ws_col/2,
             4,
             "VICTORY",
-            renderer->colors.GREEN,
-            renderer->colors.BLACK
+            ColorManager::colors.GREEN,
+            ColorManager::colors.BLACK
         );
     }
 }
@@ -214,8 +215,8 @@ void Map::death() {
         renderer->ws.ws_col/2,
         4,
         "DEAD",
-        renderer->colors.CRIMSON,
-        renderer->colors.BLACK
+        ColorManager::colors.CRIMSON,
+        ColorManager::colors.BLACK
     );
 }
 

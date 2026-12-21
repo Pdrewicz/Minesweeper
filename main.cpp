@@ -1,9 +1,9 @@
 #include <csignal>
 #include <iostream>
 
-#include "Input.h"
-#include "Map.h"
-#include "Renderer.h"
+#include "Game/Input.h"
+#include "Game/Map.h"
+#include "Game/Renderer.h"
 
 
 termios oldt{};
@@ -59,6 +59,8 @@ int main() {
     delete map;
     delete renderer;
     delete input;
+
+    restoreTerminal();
 
     return 0;
 }

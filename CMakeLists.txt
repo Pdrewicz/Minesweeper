@@ -4,11 +4,13 @@ project(Minesweeper)
 set(CMAKE_CXX_STANDARD 20)
 
 add_executable(Minesweeper main.cpp
-        Map.cpp
-        Map.h
-        Renderer.cpp
-        Renderer.h
-        Input.cpp
-        Input.h
-        rlutil.h
+        Game/Map.cpp
+        Game/Map.h
+        Game/Renderer.cpp
+        Game/Renderer.h
+        Game/Input.cpp
+        Game/Input.h
+        Shared/rlutil.h
+        Shared/ColorManager.cpp
+        Shared/ColorManager.h
 )
