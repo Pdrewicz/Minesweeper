@@ -180,6 +180,14 @@ void Map::checkVictory() {
             ColorManager::colors.GREEN,
             ColorManager::colors.BLACK
         );
+
+        this->renderer->drawText(
+            renderer->ws.ws_col/2,
+            5,
+            "Press ESCAPE to open the Menu",
+            ColorManager::colors.BASE,
+            ColorManager::colors.BLUE
+        );
     }
 }
 
@@ -217,6 +225,14 @@ void Map::death() {
         "DEAD",
         ColorManager::colors.CRIMSON,
         ColorManager::colors.BLACK
+    );
+
+    this->renderer->drawText(
+        renderer->ws.ws_col/2,
+        5,
+        "Press ESCAPE to open the Menu",
+        ColorManager::colors.BASE,
+        ColorManager::colors.BLUE
     );
 }
 

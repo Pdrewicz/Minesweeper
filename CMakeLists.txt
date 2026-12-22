@@ -13,4 +13,6 @@ add_executable(Minesweeper main.cpp
         Shared/rlutil.h
         Shared/ColorManager.cpp
         Shared/ColorManager.h
+        Menu/Menu.cpp
+        Menu/Menu.h
 )

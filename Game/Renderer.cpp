@@ -105,7 +105,6 @@ void Renderer::render(const vector<vector<int>>& map) {
         }
     }
 
-    // Wywala się bez:
     setDrawingPosition(0, 0);
 }
 
@@ -119,21 +118,12 @@ void Renderer::drawBg() {
 }
 
 void Renderer::drawBg(const string &color) {
-    string bg = "";
-    bg += ColorManager::bgColor(color);
-    for (int row = 0; row < this->ws.ws_row; row++) {
-        for (int col = 0; col < this->ws.ws_col; col++) {
-            bg += ' ';
-        }
-        bg += '\n';
-    }
-    bg = bg.substr(0, bg.length() - 1);
-    cout << bg << flush;
+    cout << ColorManager::bgColor(color) << "\033[2J\033[1;1H" << flush;
 }
 
 
 void Renderer::setDrawingPosition(int x, int y) {
-    std::cout << "\033[" << y << ";" << x << "H" << std::flush;
+    cout << "\033[" << y << ";" << x << "H" << flush;
 }
 
 
