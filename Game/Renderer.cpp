@@ -104,8 +104,13 @@ void Renderer::render(const vector<vector<int>>& map) {
             cout << this->writeWithPadding(cellState);
         }
     }
-
     setDrawingPosition(0, 0);
+
+    this->drawText(ws.ws_col/2,
+        ws.ws_row-2,
+        "WASD/Arrows - Movement      F - Flag      Space/Enter - Reveal",
+        ColorManager::colors.DARK_GRAY,
+        ColorManager::colors.BLUE);
 }
 
 
@@ -129,5 +134,5 @@ void Renderer::setDrawingPosition(int x, int y) {
 
 void Renderer::drawText(int x, int y, string text, string bg, string color) {
     setDrawingPosition(x - text.length()/2,y);
-    cout << ColorManager::bgColor(bg) << ColorManager::textColor(color) << text;
+    cout << ColorManager::bgColor(bg) << ColorManager::textColor(color) << text << flush;
 }
