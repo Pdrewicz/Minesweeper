@@ -47,7 +47,7 @@ void Renderer::render(const vector<vector<int>>& map) {
 
 
     for (int y = 0; y < h; y++) {
-        setDrawingPosition((ws.ws_col -w*(2*cellPadding+1))/2+1, (ws.ws_row-h)/2+y);
+        setDrawingPosition((ws.ws_col -w*(2*cellPadding+1))/2+1, (ws.ws_row-h)/2+y+2);
         for (int x = 0; x < w; x++) {
             cout << ColorManager::bgColor(ColorManager::colors.BASE);
 

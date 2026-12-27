@@ -17,7 +17,7 @@ class Menu;
 class MenuItem {
     struct winsize ws {};
 
-    Menu& menu;
+    reference_wrapper<Menu> menu;
     vector<int> pos {};
     vector<int> size {};
 
@@ -64,10 +64,13 @@ class Menu {
 public:
     Menu(const vector<int>& pos, const vector<int>& size, string bgColor);
 
+    vector<int> storage {};
+
     void open();
     void close();
 
     void addItem(const MenuItem& item);
+    void replaceItem(int index, const MenuItem& item);
 
     void setDrawingPosition(int x, int y);
 

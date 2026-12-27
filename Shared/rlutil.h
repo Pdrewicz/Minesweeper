@@ -11,7 +11,7 @@
  * (C) 2010 Tapio Vierros
  *
  * About: Licensing
- * See <License>
+ * See https://github.com/tapio/rlutil/blob/master/docs/License.txt
  */
 
 

@@ -24,6 +24,7 @@ Map::Map(int w, int h) {
 }
 
 void Map::generate(int bombCount) {
+    this->bombCount = bombCount;
     this->map.assign(this->h, std::vector<int>(this->w, -1));
     static random_device rd;
     static mt19937 gen(rd());
@@ -108,13 +109,16 @@ bool Map::revealNearby(int x, int y) {
     if (this->revealed[y][x] == true) return false;
 
     this->revealed[y][x] = true;
+    this->score++;
+
     if (this->map[y][x] == -2) this->death();
 
     if (this->calcForCell(x,y) != 0) return true;
 
-    for (int i = -1; i <= 1; i+=2) {
-        this->revealNearby(x,y+i);
-        this->revealNearby(x+i,y);
+    for (int i = -1; i <= 1; i++) {
+        for (int j = -1; j <= 1; j++) {
+            this->revealNearby(x+j, y+i);
+        }
     }
 
     this->checkVictory();
@@ -143,13 +147,13 @@ void Map::reveal(int x, int y) {
             if (i == 0 && j == 0) continue;
             if (this->flagged[y+i][x+j]) continue;
 
-            this->revealed[y+i][x+j] = true;
-
-            if (this->map[y+i][x+j] == -2) this->death();
+            this->revealNearby(x+j, y+i);
         }
     }
 
     this->revealed[y][x] = true;
+    score++;
+
     if (this->map[y][x] == -2) this->death();
 
     this->checkVictory();
@@ -175,15 +179,15 @@ void Map::checkVictory() {
 
         this->renderer->drawText(
             renderer->ws.ws_col/2,
-            4,
+            1,
             "VICTORY",
-            ColorManager::colors.GREEN,
-            ColorManager::colors.BLACK
+            ColorManager::colors.DARK_GRAY,
+            ColorManager::colors.GREEN
         );
 
         this->renderer->drawText(
             renderer->ws.ws_col/2,
-            5,
+            2,
             "Press ESCAPE to open the Menu",
             ColorManager::colors.BASE,
             ColorManager::colors.BLUE
@@ -219,17 +223,37 @@ bool Map::isDead() {
 void Map::death() {
     this->dead = true;
 
-    this->renderer->drawText(
-        renderer->ws.ws_col/2,
-        4,
-        "DEAD",
-        ColorManager::colors.CRIMSON,
-        ColorManager::colors.BLACK
-    );
+    if (this->score > 1) {
+        this->renderer->drawText(
+            this->renderer->ws.ws_col/2-5,
+            1,
+            "DEAD",
+            ColorManager::colors.DARK_GRAY,
+            ColorManager::colors.CRIMSON
+        );
+
+        this->renderer->drawText(
+            this->renderer->ws.ws_col/2+5,
+            1,
+            std::to_string(this->score)+" / "+std::to_string(this->w*this->h),
+            ColorManager::colors.DARK_GRAY,
+            ColorManager::colors.CRIMSON
+        );
+    } else {
+        double chance = (static_cast<double>(this->bombCount) / (this->w * this->h))*100;
+
+        this->renderer->drawText(
+            this->renderer->ws.ws_col/2,
+            1,
+            "DEAD on the first cell ("+std::to_string(chance)+"%)",
+            ColorManager::colors.DARK_GRAY,
+            ColorManager::colors.CRIMSON
+        );
+    }
 
     this->renderer->drawText(
-        renderer->ws.ws_col/2,
-        5,
+        this->renderer->ws.ws_col/2,
+        2,
         "Press ESCAPE to open the Menu",
         ColorManager::colors.BASE,
         ColorManager::colors.BLUE

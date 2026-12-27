@@ -11,7 +11,9 @@ using namespace std;
 
 class Map {
     int w, h;
+    int bombCount;
     bool dead = false;
+    int score = 0;
     vector<vector<int>> map;
     vector<vector<bool>> revealed;
     vector<vector<bool>> flagged;

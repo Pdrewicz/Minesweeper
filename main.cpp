@@ -1,10 +1,7 @@
 #include <csignal>
 #include <iostream>
-
-#include "Game/Input.h"
-#include "Game/Map.h"
-#include "Game/Renderer.h"
 #include "Menu/Menu.h"
+#include "Menu/MainMenu.h"
 
 
 termios oldt{};
@@ -35,74 +32,8 @@ int main() {
     rlutil::cls();
 
 
-    struct winsize ws {};
-    ioctl(STDOUT_FILENO, TIOCGWINSZ, &ws);
-
-    Menu menu = Menu(
-        {1, 1},
-        {ws.ws_col, ws.ws_row},
-        ColorManager::colors.SURFACE
-    );
-    menu.addItem(MenuItem(
-        menu,
-        {ws.ws_col/4, ws.ws_row/2-5},
-        {ws.ws_col/2, 3},
-        ColorManager::colors.BASE,
-        ColorManager::colors.BLUE,
-        ColorManager::colors.BLUE,
-        ColorManager::colors.BLACK,
-        "Play",
-        'C',
-        [&menu]() {
-            menu.close();
-
-            int w = 20;
-            int h = 20;
-            int bombCount = 15;
-
-            Map *map = new Map(w, h);
-            map->generate(bombCount);
-            map->calcFinal();
-
-            Renderer *renderer = new Renderer();
-            renderer->updateWindowSize();
-            renderer->drawBg();
-
-            map->setRenderer(renderer);
-
-            Input *input = new Input(map, renderer);
-            vector<int> cursorPos = vector<int>();
-            cursorPos.push_back(w/2);
-            cursorPos.push_back(h/2);
-            input->setCursorPos(cursorPos);
-            input->inputLoop();
-
-
-            delete map;
-            delete renderer;
-            delete input;
-
-            menu.open();
-        }
-    ));
-    menu.addItem(MenuItem(
-    menu,
-    {ws.ws_col/4, ws.ws_row/2},
-    {ws.ws_col/2, 3},
-        ColorManager::colors.BASE,
-        ColorManager::colors.BLUE,
-        ColorManager::colors.CRIMSON,
-        ColorManager::colors.WHITE,
-        "Exit",
-        'C',
-        [&menu]() {
-            menu.close();
-
-            restoreTerminal();
-            std::_Exit(0);
-        }
-    ));
-    menu.open();
+    Menu mainMenu = createMainMenu(&restoreTerminal);
+    mainMenu.open();
 
     return 0;
 }

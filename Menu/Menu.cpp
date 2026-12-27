@@ -69,7 +69,7 @@ MenuItem::MenuItem(Menu &menu, const vector<int>& pos, const vector<int>& size, 
 
 
 void MenuItem::draw(bool selected) {
-    vector<int> menuPos = this->menu.getPosition();
+    vector<int> menuPos = this->menu.get().getPosition();
     vector<int> textPos = {0, 0};
 
     switch (this->textAlign) {
@@ -89,7 +89,7 @@ void MenuItem::draw(bool selected) {
 
 
     for (int i = 0; i < this->size[1]; i++) {
-        this->menu.setDrawingPosition(this->pos[0]+menuPos[0], this->pos[1]+menuPos[1]+i);
+        this->menu.get().setDrawingPosition(this->pos[0]+menuPos[0], this->pos[1]+menuPos[1]+i);
 
         if (selected)
             cout << ColorManager::bgColor(this->selectedBgColor);
@@ -143,7 +143,15 @@ void Menu::addItem(const MenuItem& item) {
     this->items.push_back(item);
 }
 
+void Menu::replaceItem(int index, const MenuItem &item) {
+    this->items[index] = item;
+}
+
 void Menu::open() {
+    while (this->items.at(this->selectedItemIndex).isClickable() == false) {
+        this->selectedItemIndex++;
+    }
+
     this->isOpen = true;
     this->draw();
     this->inputLoop();
