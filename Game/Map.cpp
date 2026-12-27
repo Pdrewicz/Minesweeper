@@ -106,7 +106,7 @@ vector<int> Map::getDims() {
 
 bool Map::revealNearby(int x, int y) {
     if (x < 0 || x >= this->w || y < 0 || y >= this->h) return false;
-    if (this->revealed[y][x] == true) return false;
+    if (this->revealed[y][x] || this->flagged[y][x]) return false;
 
     this->revealed[y][x] = true;
     this->score++;
@@ -129,7 +129,7 @@ bool Map::revealNearby(int x, int y) {
 void Map::reveal(int x, int y) {
     if (this->isDead()) return;
     if (this->flagged[y][x]) return;
-    if (this->revealNearby(x,y)) return;
+    if (this->revealNearby(x,y)) { this->checkVictory(); return; }
 
     int bombCount = this->calcForCell(x,y);
     int flagCount = 0;
@@ -150,11 +150,6 @@ void Map::reveal(int x, int y) {
             this->revealNearby(x+j, y+i);
         }
     }
-
-    this->revealed[y][x] = true;
-    score++;
-
-    if (this->map[y][x] == -2) this->death();
 
     this->checkVictory();
 }
