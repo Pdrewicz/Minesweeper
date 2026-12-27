@@ -85,6 +85,7 @@ void MenuItem::draw(bool selected) {
             break;
     }
 
+    // Place the text on the middle row of the item.
     textPos[1] = static_cast<int>(ceil(this->size[1] / 2.0)) - 1;
 
 
@@ -148,6 +149,7 @@ void Menu::replaceItem(int index, const MenuItem &item) {
 }
 
 void Menu::open() {
+    // The selection cannot rest on a label, so skip past it.
     while (this->items.at(this->selectedItemIndex).isClickable() == false) {
         this->selectedItemIndex++;
     }
@@ -177,6 +179,7 @@ void Menu::inputLoop() {
             int key = rlutil::getkey();
 
             if (key == rlutil::KEY_UP || key == 'w') {
+                // Move up, skipping labels and wrapping to the end of the list.
                 int i = this->selectedItemIndex - 1;
                 while (i < 0 || this->items.at(i).isClickable() == false) {
                     i--;
@@ -188,6 +191,7 @@ void Menu::inputLoop() {
             }
 
             if (key == rlutil::KEY_DOWN || key == 's') {
+                // Move down, skipping labels and wrapping to the start of the list.
                 int i = this->selectedItemIndex + 1;
                 while (i > this->items.size()-1 || this->items.at(i).isClickable() == false) {
                     i++;

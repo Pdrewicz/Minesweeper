@@ -31,6 +31,8 @@ void Input::inputLoop() {
             int key = rlutil::getkey();
 
             if (key == rlutil::KEY_ESCAPE) {
+                // A lone ESC returns to the menu. If more characters are buffered,
+                // they belong to an escape sequence, so stay in the game.
                 if (!kbhit()) break;
             }
             if (key == rlutil::KEY_UP || key == 'w') {cursorY--; updateCursor();}

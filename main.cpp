@@ -20,6 +20,7 @@ void handleSigint(int) {
 }
 
 int main() {
+    // Save the terminal settings and stop typed characters from being echoed.
     if (tcgetattr(STDIN_FILENO, &oldt) == 0) {
         termios raw = oldt;
         raw.c_lflag &= ~ECHO;
@@ -27,6 +28,7 @@ int main() {
     }
 
     rlutil::hidecursor();
+    // Restore the terminal on exit and on Ctrl+C (SIGINT).
     std::atexit(restoreTerminal);
     std::signal(SIGINT, handleSigint);
     rlutil::cls();

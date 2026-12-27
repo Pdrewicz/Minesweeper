@@ -18,6 +18,7 @@ Menu createMainMenu(const function<void()>& restoreTerminal) {
         ColorManager::colors.SURFACE
     );
 
+    // Game settings: [0] = width, [1] = height, [2] = mine count.
     menu.storage.resize(3);
     menu.storage[0] = w;
     menu.storage[1] = h;
@@ -97,6 +98,7 @@ Menu createMainMenu(const function<void()>& restoreTerminal) {
 
             createSettingsMenu(menu.storage).open();
 
+            // After returning from settings, refresh the difficulty label (item 1).
             menu.replaceItem(1,
                 MenuItem(
                     menu,

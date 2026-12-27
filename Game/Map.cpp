@@ -30,6 +30,8 @@ void Map::generate(int bombCount) {
     static mt19937 gen(rd());
     uniform_int_distribution<> distrib(0, this->w * this->h - 1);
 
+    // Draw random positions until exactly the requested number
+    // of mines is placed on distinct cells.
     while (bombCount > 0) {
         int idx = distrib(gen);
         int y = idx / this->w;
@@ -48,10 +50,12 @@ vector<vector<int>> Map::get() {
 }
 
 
+// Counts the mines around (x, y). Returns -1 if the cell itself is a mine.
 int Map::calcForCell(int x, int y) {
     int bombCount = 0;
 
     for (int i = -1; i <= 1; i++) {
+        // Skip neighbours that would fall outside the board.
         if (i == -1 && y == 0 || i == 1 && y == h-1) continue;
         for (int j = -1; j <= 1; j++) {
             if (j == -1 && x == 0 || j == 1 && x == w-1) continue;
@@ -68,6 +72,7 @@ int Map::calcForCell(int x, int y) {
 }
 
 
+// Updates the board view from the flagged and revealed cells.
 void Map::calcFinal() {
     for (int y = 0; y < this->h; y++) {
         for (int x = 0; x < this->w; x++) {
@@ -75,6 +80,7 @@ void Map::calcFinal() {
                 this->finalMap[y][x] = -2;
                 continue;
             }
+            // The flag was removed, so the cell becomes hidden again.
             if (this->finalMap[y][x] == -2)
                 this->finalMap[y][x] = -1;
 
@@ -104,6 +110,8 @@ vector<int> Map::getDims() {
     return dims;
 }
 
+// Recursive flood fill. Returns false if the cell is off the board,
+// already revealed or flagged, true otherwise.
 bool Map::revealNearby(int x, int y) {
     if (x < 0 || x >= this->w || y < 0 || y >= this->h) return false;
     if (this->revealed[y][x] || this->flagged[y][x]) return false;
@@ -113,6 +121,7 @@ bool Map::revealNearby(int x, int y) {
 
     if (this->map[y][x] == -2) this->death();
 
+    // A numbered cell (or a mine) ends the recursion, an empty one opens its neighbours.
     if (this->calcForCell(x,y) != 0) return true;
 
     for (int i = -1; i <= 1; i++) {
@@ -131,6 +140,8 @@ void Map::reveal(int x, int y) {
     if (this->flagged[y][x]) return;
     if (this->revealNearby(x,y)) { this->checkVictory(); return; }
 
+    // The cell was already open: if enough flags surround it,
+    // reveal the remaining neighbours.
     int bombCount = this->calcForCell(x,y);
     int flagCount = 0;
     for (int i = -1; i <= 1; i++) {
@@ -155,6 +166,7 @@ void Map::reveal(int x, int y) {
 }
 
 
+// The game is won once every cell without a mine is revealed.
 void Map::checkVictory() {
     if (isDead()) return;
 
@@ -194,6 +206,7 @@ void Map::checkVictory() {
 void Map::flag(int x, int y) {
     if (this->isDead()) return;
 
+    // On an open cell, F flags all of its hidden neighbours.
     if (this->revealed[y][x]) {
         for (int i = -1; i <= 1; i++) {
             for (int j = -1; j <= 1; j++) {
@@ -207,6 +220,7 @@ void Map::flag(int x, int y) {
         return;
     }
 
+    // On a hidden cell, F toggles the flag.
     this->flagged[y][x] = !this->flagged[y][x];
 }
 
@@ -218,6 +232,7 @@ bool Map::isDead() {
 void Map::death() {
     this->dead = true;
 
+    // Separate message for hitting a mine on the very first cell.
     if (this->score > 1) {
         this->renderer->drawText(
             this->renderer->ws.ws_col/2-5,

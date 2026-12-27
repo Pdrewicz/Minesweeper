@@ -46,6 +46,7 @@ void Renderer::render(const vector<vector<int>>& map) {
 
 
 
+    // Each board row is centred in the terminal window.
     for (int y = 0; y < h; y++) {
         setDrawingPosition((ws.ws_col -w*(2*cellPadding+1))/2+1, (ws.ws_row-h)/2+y+2);
         for (int x = 0; x < w; x++) {
@@ -53,6 +54,7 @@ void Renderer::render(const vector<vector<int>>& map) {
 
             int cellState = map.at(y).at(x);
 
+            // The cursor colour takes priority over the cell background.
             if (cursorPos.at(0) == x && cursorPos.at(1) == y)
                 cout << ColorManager::bgColor(ColorManager::colors.BLUE);
             else if (cellState == -1)

@@ -14,9 +14,14 @@ class Map {
     int bombCount;
     bool dead = false;
     int score = 0;
+    // Board: -1 = no mine, -2 = mine.
     vector<vector<int>> map;
+    // Cells that have already been revealed.
     vector<vector<bool>> revealed;
+    // Cells marked with a flag.
     vector<vector<bool>> flagged;
+    // View for the renderer: -2 = flag, -1 = hidden cell,
+    // 0-8 = number of adjacent mines, 9 = revealed mine.
     vector<vector<int>> finalMap;
     Renderer *renderer;
 
